@@ -1,4 +1,4 @@
-const CACHE = 'kisisel-asistanim-v15';
+const CACHE = 'kisisel-asistanim-v16';
 const FILES = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

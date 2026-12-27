@@ -82,6 +82,15 @@ label{font-weight:600;letter-spacing:.01em}
 }
 @media(max-width:350px){.nav button{font-size:8px}.top-actions button{padding:8px;font-size:11px}.year-grid{grid-template-columns:1fr}}
 
+
+/* v16 SON KURAL: Borç kartlarının çerçevesi ve genişliği tüm kayıtlarda sabit olsun.
+   İçerik miktarı farklı olabileceği için kart yüksekliği içerikle doğal büyür; kart ölçeklenmez. */
+#debts #debtRecords{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;gap:10px!important;}
+#debts #debtRecords>.debt-record.item{display:block!important;position:relative!important;box-sizing:border-box!important;flex:0 0 auto!important;align-self:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:15px 12px!important;border:1px solid var(--line)!important;border-radius:14px!important;transform:none!important;scale:1!important;zoom:1!important;}
+#debts #debtRecords>.debt-record.item>.row{display:flex!important;flex-wrap:wrap!important;width:100%!important;min-width:0!important;max-width:100%!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;}
+#debts #debtRecords>.debt-record.item>.row>*{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;}
+#debts #debtRecords>.debt-record.item .progress,#debts #debtRecords>.debt-record.item .installment,#debts #debtRecords>.debt-record.item .payment-form{width:100%!important;max-width:100%!important;min-width:0!important;}
+@media(max-width:420px){#debts #debtRecords>.debt-record.item{padding:14px 10px!important;}}
 </style></head>
 <body>
 <div id="auth" class="center"><div class="auth"><div class="logo">🔐</div><h1>Kişisel Asistanım</h1><p class="muted">Sana özel, güvenli kişisel alanın</p><div class="card" id="authbox"></div><p class="small">Kayıtların bu cihazda şifrelenerek saklanır.</p></div></div>
