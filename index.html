@@ -25,6 +25,19 @@ header{padding:22px 2px 16px;display:flex;justify-content:space-between;align-it
 @media(max-width:600px){.year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.day,.dow{min-height:25px;font-size:9px}}
 @media(max-width:380px){.year-grid{grid-template-columns:1fr}.nav button{font-size:10px}}
 
+/* Borç kayıtları: listedeki her satır aynı genişlikte kalsın (v15) */
+#debts>.card{width:100%;min-width:0;max-width:100%;}
+#debtRecords{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;min-width:0;max-width:100%;}
+#debtRecords>.debt-record{display:block!important;position:relative;width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important;align-self:stretch!important;box-sizing:border-box!important;margin:0!important;padding:16px 12px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;}
+#debtRecords>.debt-record:last-child{border-bottom:0!important;}
+#debtRecords>.debt-record>.row{display:flex;width:100%;min-width:0;max-width:100%;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+#debtRecords>.debt-record>.row>*{min-width:0;max-width:100%;overflow-wrap:anywhere;}
+#debtRecords>.debt-record>.progress{width:100%;max-width:100%;}
+#debtRecords>.debt-record .installment,#debtRecords>.debt-record .payment-form{width:100%;min-width:0;max-width:100%;}
+#debtRecords>.debt-record .actions{width:100%;min-width:0;}
+#debtRecords>.debt-record .actions button{min-width:0;max-width:100%;}
+@media(max-width:420px){#debtRecords>.debt-record{padding:14px 8px!important;}#debtRecords>.debt-record>.row{gap:6px;}}
+
 /* Genel görünüm ve küçük ekran uyumluluğu – v13 */
 :root{--bg:#0b1220;--panel:#16243a;--panel2:#1d304b;--line:#30445f;--muted:#a8b8ce;--txt:#f4f7fc;--blue:#83b5ff;--green:#45d6a0;--red:#ff8088;--gold:#f4ca78}
 body{background:radial-gradient(ellipse at 12% 0%,#1b3150 0%,transparent 42%),linear-gradient(155deg,#0d1728,#09111e 72%);letter-spacing:.01em}
