@@ -153,13 +153,20 @@ function renderDebts(){
  <label>Peşinat ödeme yöntemi</label><select id="dpaidMethod"><option>Nakit</option><option>Havale / EFT</option><option>Kart</option><option>Diğer</option></select>
  <label>Açıklama (isteğe bağlı)</label><input id="dnote" placeholder="Örn. Elden verildi">
  <div class="actions"><button onclick="addDebt()">Kaydı oluştur</button></div></div>
- <div class="card"><h2>Borç ve alacak kayıtlarım</h2><div class="debt-tools"><input id="debtSearch" placeholder="Kişi adı veya açıklamada ara" value="${esc(debtSearch)}" oninput="filterDebtCards()"><select id="debtFilter" onchange="filterDebtCards()"><option value="all" ${debtFilter==='all'?'selected':''}>Tüm kayıtlar</option><option value="out" ${debtFilter==='out'?'selected':''}>Alacaklarım</option><option value="in" ${debtFilter==='in'?'selected':''}>Borçlarım</option><option value="unpaid" ${debtFilter==='unpaid'?'selected':''}>Ödenmemiş</option><option value="partial" ${debtFilter==='partial'?'selected':''}>Kısmen ödenmiş</option><option value="paid" ${debtFilter==='paid'?'selected':''}>Tamamı ödenmiş</option><option value="overdue" ${debtFilter==='overdue'?'selected':''}>Gecikmiş taksitler</option></select></div><div id="debtRecords">${vault.debts.slice().reverse().map(debtRow).join('')||'<div class="empty">Henüz borç veya alacak kaydı yok.</div>'}</div><div id="debtNoResults" class="empty hidden">Bu aramaya uygun kayıt bulunamadı.</div></div>`;
+ <div class="card"><h2>Borç ve alacak kayıtlarım</h2><div class="debt-tools"><input id="debtSearch" placeholder="Kişi adı veya açıklamada ara" value="${esc(debtSearch)}" oninput="filterDebtCards()"><select id="debtFilter" onchange="filterDebtCards()"><option value="all" ${debtFilter==='all'?'selected':''}>Tüm kayıtlar</option><option value="out" ${debtFilter==='out'?'selected':''}>Alacaklarım</option><option value="in" ${debtFilter==='in'?'selected':''}>Borçlarım</option><option value="unpaid" ${debtFilter==='unpaid'?'selected':''}>Ödenmemiş</option><option value="partial" ${debtFilter==='partial'?'selected':''}>Kısmen ödenmiş</option><option value="paid" ${debtFilter==='paid'?'selected':''}>Tamamı ödenmiş</option><option value="overdue" ${debtFilter==='overdue'?'selected':''}>Gecikmiş taksitler</option></select></div><div id="debtRecords">${vault.debts.slice().reverse().map(x=>debtRow(x,false)).join('')||'<div class="empty">Henüz borç veya alacak kaydı yok.</div>'}</div><div id="debtNoResults" class="empty hidden">Bu aramaya uygun kayıt bulunamadı.</div></div>`;
  updateInstallmentForm();filterDebtCards();
 }
 function openDebtDetails(id){
- debtSearch='';debtFilter='all';tab('debts');
- const el=$('debt-record-'+id);
- if(el){el.classList.add('detail-focus');el.scrollIntoView({behavior:'smooth',block:'center'});}
+ debtSearch='';debtFilter='all';
+ tab('debts');
+ document.querySelectorAll('#debtRecords .debt-record.detail-focus').forEach(el=>el.classList.remove('detail-focus'));
+ const el=document.getElementById('debt-record-'+id);
+ if(el){
+  el.classList.add('detail-focus');
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
+ alert('Bu borç kaydı bulunamadı. Listeyi yenileyip tekrar deneyin.');
 }
 function localISO(d=new Date()){const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}
 function addMonthsISO(iso,months){const [y,m,day]=iso.split('-').map(Number);const first=new Date(y,m-1+months,1);const last=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();return localISO(new Date(first.getFullYear(),first.getMonth(),Math.min(day,last)))}
@@ -205,6 +212,8 @@ async function addPayment(id){
  if(Array.isArray(x.installments)&&x.installments.length){let left=Math.round(amount*100)/100,allocations=[];for(const inst of x.installments){if(left<=0)break;let due=Math.max(0,Math.round((Number(inst.amount)-Number(inst.paidAmount||0))*100)/100);if(due<=0)continue;let take=Math.min(left,due);inst.paidAmount=Math.round((Number(inst.paidAmount||0)+take)*100)/100;inst.payments||=[];inst.payments.push({amount:take,date,method,note});allocations.push({installmentId:inst.id,amount:take});left=Math.round((left-take)*100)/100;}entry.allocations=allocations;}
  else{x.paidAmount=Math.round((debtPaid(x)+amount)*100)/100;}
  syncDebt(x);await save();renderAll();
+ const updated=document.getElementById('debt-record-'+id);
+ if(updated){updated.classList.add('detail-focus');updated.scrollIntoView({behavior:'smooth',block:'center'});}
 }
 async function removePayment(debtId,paymentId,index){
  let x=vault.debts.find(v=>v.id===debtId);if(!x||!Array.isArray(x.paymentHistory))return;let idx=paymentId?x.paymentHistory.findIndex(p=>p.id===paymentId):index;if(idx<0||idx>=x.paymentHistory.length)return;let entry=x.paymentHistory[idx];if(!confirm(`${money(entry.amount)} tutarındaki ${dateLabel(entry.date)} tarihli ödeme kaydı silinsin mi? Bakiye yeniden hesaplanacak.`))return;
